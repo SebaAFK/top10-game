@@ -28,7 +28,7 @@ export default function Top10Game() {
         console.error('Error loading saved games:', e);
       }
     }
-    // Default question if nothing saved
+    // Default questions
     return [
       {
         id: 1,
@@ -45,6 +45,125 @@ export default function Top10Game() {
           { rank: 8, text: 'الأرجنتين', points: 8 },
           { rank: 9, text: 'كازاخستان', points: 9 },
           { rank: 10, text: 'الجزائر', points: 10 }
+        ]
+      },
+      {
+        id: 2,
+        question: 'أكثر الوجبات اكلاً في العالم؟',
+        questionEn: 'Most eaten meals/dishes in the world?',
+        answers: [
+          { rank: 1, text: 'البيتزا', points: 1 },
+          { rank: 2, text: 'البرغر', points: 2 },
+          { rank: 3, text: 'النودلز / المكرونة', points: 3 },
+          { rank: 4, text: 'البطاطس المقلية', points: 4 },
+          { rank: 5, text: 'الدجاج المقلي', points: 5 },
+          { rank: 6, text: 'التاكو', points: 6 },
+          { rank: 7, text: 'الساندويتشات', points: 7 },
+          { rank: 8, text: 'الكيسة', points: 8 },
+          { rank: 9, text: 'الشاورما', points: 9 },
+          { rank: 10, text: 'الكاري', points: 10 }
+        ]
+      },
+      {
+        id: 3,
+        question: 'أعلى 10 مدن من حيث السكان في السعودية؟',
+        questionEn: 'Top 10 most populated cities in Saudi Arabia?',
+        answers: [
+          { rank: 1, text: 'الرياض', points: 1 },
+          { rank: 2, text: 'جدة', points: 2 },
+          { rank: 3, text: 'الدمام', points: 3 },
+          { rank: 4, text: 'مكة المكرمة', points: 4 },
+          { rank: 5, text: 'المدينة المنورة', points: 5 },
+          { rank: 6, text: 'الأحساء', points: 6 },
+          { rank: 7, text: 'تبوك', points: 7 },
+          { rank: 8, text: 'خميس مشيط', points: 8 },
+          { rank: 9, text: 'الطائف', points: 9 },
+          { rank: 10, text: 'حفر الباطن', points: 10 }
+        ]
+      },
+      {
+        id: 4,
+        question: 'أعلى اللغات تحدثاً في العالم؟',
+        questionEn: 'Most spoken languages in the world?',
+        answers: [
+          { rank: 1, text: 'الصينية', points: 1 },
+          { rank: 2, text: 'الإسبانية', points: 2 },
+          { rank: 3, text: 'الإنجليزية', points: 3 },
+          { rank: 4, text: 'الهندية', points: 4 },
+          { rank: 5, text: 'العربية', points: 5 },
+          { rank: 6, text: 'البنغالية', points: 6 },
+          { rank: 7, text: 'البرتغالية', points: 7 },
+          { rank: 8, text: 'الروسية', points: 8 },
+          { rank: 9, text: 'اليابانية', points: 9 },
+          { rank: 10, text: 'البنجابية', points: 10 }
+        ]
+      },
+      {
+        id: 5,
+        question: 'حيوانات محبوبة لدى الناس؟',
+        questionEn: 'Beloved animals by people?',
+        answers: [
+          { rank: 1, text: 'الكلاب', points: 1 },
+          { rank: 2, text: 'القطط', points: 2 },
+          { rank: 3, text: 'الأرانب', points: 3 },
+          { rank: 4, text: 'الطيور', points: 4 },
+          { rank: 5, text: 'الأسماك', points: 5 },
+          { rank: 6, text: 'الخيول', points: 6 },
+          { rank: 7, text: 'الفئران / الهامستر', points: 7 },
+          { rank: 8, text: 'السلاحف', points: 8 },
+          { rank: 9, text: 'الأغنام', points: 9 },
+          { rank: 10, text: 'القردة', points: 10 }
+        ]
+      },
+      {
+        id: 6,
+        question: 'إختراعات غيرت العالم؟',
+        questionEn: 'Inventions that changed the world?',
+        answers: [
+          { rank: 1, text: 'الإنترنت', points: 1 },
+          { rank: 2, text: 'الكهرباء', points: 2 },
+          { rank: 3, text: 'الهاتف', points: 3 },
+          { rank: 4, text: 'الطباعة', points: 4 },
+          { rank: 5, text: 'السيارة', points: 5 },
+          { rank: 6, text: 'الطائرة', points: 6 },
+          { rank: 7, text: 'الحاسوب', points: 7 },
+          { rank: 8, text: 'البنسلين', points: 8 },
+          { rank: 9, text: 'الرادار', points: 9 },
+          { rank: 10, text: 'التلفزيون', points: 10 }
+        ]
+      },
+      {
+        id: 7,
+        question: 'أعلى المسلسلات مشاهدة في التاريخ؟',
+        questionEn: 'Most watched TV series in history?',
+        answers: [
+          { rank: 1, text: 'لعبة العروش', points: 1 },
+          { rank: 2, text: 'Breaking Bad', points: 2 },
+          { rank: 3, text: 'Friends', points: 3 },
+          { rank: 4, text: 'Stranger Things', points: 4 },
+          { rank: 5, text: 'The Crown', points: 5 },
+          { rank: 6, text: 'The Office', points: 6 },
+          { rank: 7, text: 'Squid Game', points: 7 },
+          { rank: 8, text: 'The Mandalorian', points: 8 },
+          { rank: 9, text: 'Sherlock', points: 9 },
+          { rank: 10, text: 'The Witcher', points: 10 }
+        ]
+      },
+      {
+        id: 8,
+        question: 'أكثر التطبيقات تحميلاً في العالم؟',
+        questionEn: 'Most downloaded apps in the world?',
+        answers: [
+          { rank: 1, text: 'WhatsApp', points: 1 },
+          { rank: 2, text: 'Facebook', points: 2 },
+          { rank: 3, text: 'Instagram', points: 3 },
+          { rank: 4, text: 'TikTok', points: 4 },
+          { rank: 5, text: 'WeChat', points: 5 },
+          { rank: 6, text: 'Telegram', points: 6 },
+          { rank: 7, text: 'Snapchat', points: 7 },
+          { rank: 8, text: 'YouTube', points: 8 },
+          { rank: 9, text: 'Gmail', points: 9 },
+          { rank: 10, text: 'Uber', points: 10 }
         ]
       }
     ];
