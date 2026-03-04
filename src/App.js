@@ -59,7 +59,7 @@ export default function Top10Game() {
           { rank: 5, text: 'الدجاج المقلي', points: 5 },
           { rank: 6, text: 'التاكو', points: 6 },
           { rank: 7, text: 'الساندويتشات', points: 7 },
-          { rank: 8, text: 'الكيسة', points: 8 },
+          { rank: 8, text: 'الكبسة', points: 8 },
           { rank: 9, text: 'الشاورما', points: 9 },
           { rank: 10, text: 'الكاري', points: 10 }
         ]
