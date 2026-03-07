@@ -49,7 +49,7 @@ export default function Top10Game() {
       },
       {
         id: 2,
-        question: 'أكثر الوجبات اكلاً في العالم؟',
+        question: 'أكثر الوجبات اكلا في العالم؟',
         questionEn: 'Most eaten meals/dishes in the world?',
         answers: [
           { rank: 1, text: 'البيتزا', points: 1 },
@@ -59,7 +59,7 @@ export default function Top10Game() {
           { rank: 5, text: 'الدجاج المقلي', points: 5 },
           { rank: 6, text: 'التاكو', points: 6 },
           { rank: 7, text: 'الساندويتشات', points: 7 },
-          { rank: 8, text: 'الكبسة', points: 8 },
+          { rank: 8, text: 'الكيسة', points: 8 },
           { rank: 9, text: 'الشاورما', points: 9 },
           { rank: 10, text: 'الكاري', points: 10 }
         ]
@@ -83,7 +83,7 @@ export default function Top10Game() {
       },
       {
         id: 4,
-        question: 'أعلى اللغات تحدثاً في العالم؟',
+        question: 'أعلى اللغات تحديثا في العالم؟',
         questionEn: 'Most spoken languages in the world?',
         answers: [
           { rank: 1, text: 'الصينية', points: 1 },
@@ -117,7 +117,7 @@ export default function Top10Game() {
       },
       {
         id: 6,
-        question: 'إختراعات غيرت العالم؟',
+        question: 'اختراعات غيرت العالم؟',
         questionEn: 'Inventions that changed the world?',
         answers: [
           { rank: 1, text: 'الإنترنت', points: 1 },
@@ -151,7 +151,7 @@ export default function Top10Game() {
       },
       {
         id: 8,
-        question: 'أكثر التطبيقات تحميلاً في العالم؟',
+        question: 'أكثر التطبيقات تحميلا في العالم؟',
         questionEn: 'Most downloaded apps in the world?',
         answers: [
           { rank: 1, text: 'WhatsApp', points: 1 },
@@ -203,35 +203,36 @@ export default function Top10Game() {
 
   const selectAnswer = (answerIndex) => {
     if (gameState.revealedAnswers.includes(answerIndex)) return;
+    
+    // Prevent locked team from answering
+    const currentTeamKey = gameState.currentTeam === 1 ? 'team1' : 'team2';
+    if (gameState[currentTeamKey].strikes >= 3) {
+      alert('This team is locked and cannot answer!');
+      return;
+    }
 
     const currentQ = gameData[gameState.currentQuestion];
     const answer = currentQ.answers[answerIndex];
     const updatedRevealed = [...gameState.revealedAnswers, answerIndex];
     
-    const currentTeamKey = gameState.currentTeam === 1 ? 'team1' : 'team2';
     const newGameState = { ...gameState, revealedAnswers: updatedRevealed };
     newGameState[currentTeamKey] = {
       ...gameState[currentTeamKey],
       score: gameState[currentTeamKey].score + answer.points
     };
 
-    // Auto-switch to next team
-    const nextTeam = gameState.currentTeam === 1 ? 2 : 1;
-    const nextTeamKey = nextTeam === 1 ? 'team1' : 'team2';
+    // Get the other team
+    const otherTeam = gameState.currentTeam === 1 ? 2 : 1;
+    const otherTeamKey = otherTeam === 1 ? 'team1' : 'team2';
     
-    // Check if next team is locked (has 3 strikes)
-    if (newGameState[nextTeamKey].strikes >= 3) {
-      // If next team is locked, check the other team
-      const otherTeamKey = nextTeam === 1 ? 'team2' : 'team1';
-      if (newGameState[otherTeamKey].strikes >= 3) {
-        // Both teams locked - DON'T end game, just keep current team
-        // NEXT QUESTION button will appear
-      } else {
-        // Switch to the team that's not locked
-        newGameState.currentTeam = nextTeam;
-      }
+    // When both teams are locked, don't switch - stay on current page
+    // Buttons will appear to reveal answers or move to next question
+    if (newGameState[otherTeamKey].strikes >= 3) {
+      // Other team is locked, so current team continues (don't switch)
+      // Stay with current team - DON'T end game
     } else {
-      newGameState.currentTeam = nextTeam;
+      // Other team is NOT locked, switch to them
+      newGameState.currentTeam = otherTeam;
     }
 
     setGameState(newGameState);
@@ -239,31 +240,41 @@ export default function Top10Game() {
 
   const giveStrike = () => {
     const currentTeamKey = gameState.currentTeam === 1 ? 'team1' : 'team2';
+    
+    // Prevent locked team from giving strike
+    if (gameState[currentTeamKey].strikes >= 3) {
+      alert('This team is locked and cannot answer!');
+      return;
+    }
+    
     const newTeam = { ...gameState[currentTeamKey], strikes: gameState[currentTeamKey].strikes + 1 };
     
     const newGameState = { ...gameState };
     newGameState[currentTeamKey] = newTeam;
 
-    // Check if this team now has 3 strikes
-    if (newTeam.strikes >= 3) {
-      // This team is now locked, try to switch to the other team
-      const nextTeam = gameState.currentTeam === 1 ? 2 : 1;
-      const nextTeamKey = nextTeam === 1 ? 'team1' : 'team2';
-      
-      if (newGameState[nextTeamKey].strikes >= 3) {
-        // Both teams locked - DON'T end game, just keep current team
-        // NEXT QUESTION button will appear
-      } else {
-        // Switch to the other team
-        newGameState.currentTeam = nextTeam;
-      }
+    const otherTeam = gameState.currentTeam === 1 ? 2 : 1;
+    const otherTeamKey = otherTeam === 1 ? 'team1' : 'team2';
+
+    // When both teams are locked, don't end game - show buttons instead
+    if (newGameState[otherTeamKey].strikes >= 3) {
+      // Other team is locked, so current team continues (don't switch)
+      // Stay with current team - DON'T end game, show buttons
     } else {
-      // Switch to the other team
-      const nextTeam = gameState.currentTeam === 1 ? 2 : 1;
-      newGameState.currentTeam = nextTeam;
+      // Other team is NOT locked, switch to them
+      newGameState.currentTeam = otherTeam;
     }
 
     setGameState(newGameState);
+  };
+
+  const revealRemainingAnswers = () => {
+    const currentQ = gameData[gameState.currentQuestion];
+    // Reveal all unanswered answers
+    const allAnswerIndices = currentQ.answers.map((_, idx) => idx);
+    setGameState({
+      ...gameState,
+      revealedAnswers: allAnswerIndices
+    });
   };
 
   const nextQuestion = () => {
@@ -272,11 +283,14 @@ export default function Top10Game() {
     
     if (currentQuestionIndex < totalQuestions - 1) {
       // Move to next question and RESET strikes for both teams
+      // Alternate starting team: if current was 1, next is 2, and vice versa
+      const nextStartingTeam = currentQuestionIndex % 2 === 0 ? 2 : 1;
+      
       setGameState({
         ...gameState,
         currentQuestion: currentQuestionIndex + 1,
         revealedAnswers: [],
-        currentTeam: 1,
+        currentTeam: nextStartingTeam,
         team1: { ...gameState.team1, strikes: 0 },
         team2: { ...gameState.team2, strikes: 0 }
       });
@@ -334,7 +348,7 @@ export default function Top10Game() {
         padding: '24px',
         display: 'flex',
         alignItems: 'center',
-        backgroundColor: '#CA6702',
+        backgroundColor: '#1f2937',
         backgroundImage: randomDotsBg,
         backgroundSize: '200px 200px',
         backgroundRepeat: 'repeat'
@@ -513,9 +527,13 @@ export default function Top10Game() {
                 fontSize: '20px',
                 fontWeight: 'black',
                 marginTop: '8px',
-                color: isTeam1 ? '#fbbf24' : '#06b6d4'
+                color: 'white',
+                backgroundColor: isTeam1 ? (gameState.team1.strikes >= 3 ? '#6b7280' : '#dc2626') : (gameState.team2.strikes >= 3 ? '#6b7280' : '#2563eb'),
+                padding: '12px 20px',
+                borderRadius: '8px',
+                border: '3px solid black'
               }}>
-                {isTeam1 ? '🔴 TEAM 1 TURN' : '🔵 TEAM 2 TURN'}
+                {isTeam1 ? '🔴 TEAM 1' : '🔵 TEAM 2'} {gameState[isTeam1 ? 'team1' : 'team2'].strikes >= 3 ? '(LOCKED)' : 'TURN'}
               </p>
             </div>
 
@@ -614,40 +632,22 @@ export default function Top10Game() {
               marginBottom: '32px',
               boxShadow: '0 10px 25px rgba(0,0,0,0.3)'
             }}>
-              <p style={{ fontWeight: 'black', color: '#1f2937', margin: '0 0 8px 0' }}>
+              <p style={{ fontWeight: 'black', color: '#1f2937', margin: '0 0 16px 0', fontSize: '18px' }}>
                 Points earned this round: {currentQ.answers
                   .filter((_, idx) => gameState.revealedAnswers.includes(idx))
                   .reduce((sum, ans) => sum + ans.points, 0)}
               </p>
-              <p style={{ fontWeight: 'bold', color: '#4b5563', fontSize: '14px', margin: '0 0 8px 0' }}>
+              <p style={{ fontWeight: 'black', color: '#1f2937', fontSize: '20px', margin: '0 0 8px 0' }}>
                 Team 1 Strikes: {'⚠️'.repeat(gameState.team1.strikes)}/3 {gameState.team1.strikes >= 3 ? '(LOCKED)' : ''}
               </p>
-              <p style={{ fontWeight: 'bold', color: '#4b5563', fontSize: '14px', margin: '0' }}>
+              <p style={{ fontWeight: 'black', color: '#1f2937', fontSize: '20px', margin: '0' }}>
                 Team 2 Strikes: {'⚠️'.repeat(gameState.team2.strikes)}/3 {gameState.team2.strikes >= 3 ? '(LOCKED)' : ''}
               </p>
             </div>
           )}
 
-          {/* Action Buttons */}
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '16px' }}>
-            {gameState.currentTeam === 1 && gameState.team1.strikes < 3 && (
-              <div style={{ color: 'white', fontWeight: 'black', fontSize: '18px', padding: '16px 32px', borderRadius: '8px', backgroundColor: 'rgba(0,0,0,0.4)', border: '3px solid white' }}>
-                🔴 TEAM 1's TURN
-              </div>
-            )}
-            {gameState.currentTeam === 2 && gameState.team2.strikes < 3 && (
-              <div style={{ color: 'white', fontWeight: 'black', fontSize: '18px', padding: '16px 32px', borderRadius: '8px', backgroundColor: 'rgba(0,0,0,0.4)', border: '3px solid white' }}>
-                🔵 TEAM 2's TURN
-              </div>
-            )}
-            {gameState.team1.strikes >= 3 && gameState.team2.strikes >= 3 && (
-              <div style={{ color: 'white', fontWeight: 'black', fontSize: '18px', padding: '16px 32px', borderRadius: '8px', backgroundColor: '#dc2626' }}>
-                🔒 BOTH TEAMS LOCKED - GAME OVER!
-              </div>
-            )}
-          </div>
-
-          {gameState.revealedAnswers.length < currentQ.answers.length && !(gameState.team1.strikes >= 3 && gameState.team2.strikes >= 3) && (gameState.team1.strikes < 3 || gameState.team2.strikes < 3) && (
+          {/* Buttons Section */}
+          {gameState.revealedAnswers.length < currentQ.answers.length && !(gameState.team1.strikes >= 3 && gameState.team2.strikes >= 3) && ((gameState.currentTeam === 1 && gameState.team1.strikes < 3) || (gameState.currentTeam === 2 && gameState.team2.strikes < 3)) && (
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '16px' }}>
               <button
                 onClick={giveStrike}
@@ -673,6 +673,26 @@ export default function Top10Game() {
 
           {(gameState.revealedAnswers.length === currentQ.answers.length || (gameState.team1.strikes >= 3 && gameState.team2.strikes >= 3)) && (
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '16px' }}>
+              {gameState.team1.strikes >= 3 && gameState.team2.strikes >= 3 && gameState.revealedAnswers.length < currentQ.answers.length && (
+                <button
+                  onClick={revealRemainingAnswers}
+                  style={{
+                    backgroundColor: '#7c3aed',
+                    color: 'white',
+                    fontWeight: 'black',
+                    padding: '12px 24px',
+                    border: '4px solid black',
+                    borderRadius: '8px',
+                    boxShadow: '0 10px 25px rgba(0,0,0,0.3)',
+                    cursor: 'pointer',
+                    transition: 'all 0.3s'
+                  }}
+                  onMouseEnter={(e) => e.target.style.backgroundColor = '#6d28d9'}
+                  onMouseLeave={(e) => e.target.style.backgroundColor = '#7c3aed'}
+                >
+                  REVEAL REMAINING ANSWERS
+                </button>
+              )}
               <button
                 onClick={nextQuestion}
                 style={{
@@ -689,7 +709,7 @@ export default function Top10Game() {
                 onMouseEnter={(e) => e.target.style.backgroundColor = '#15803d'}
                 onMouseLeave={(e) => e.target.style.backgroundColor = '#16a34a'}
               >
-                ⏭️ NEXT QUESTION
+                NEXT QUESTION
               </button>
             </div>
           )}
@@ -713,7 +733,7 @@ export default function Top10Game() {
               onMouseEnter={(e) => e.target.style.backgroundColor = '#1f2937'}
               onMouseLeave={(e) => e.target.style.backgroundColor = '#374151'}
             >
-              🏠 MENU
+              MENU
             </button>
           </div>
         </div>
